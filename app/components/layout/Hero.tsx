@@ -60,7 +60,7 @@ const Hero = () => {
             <div className="flex items-center gap-4">
               <Magnetic>
                 <a
-                  href="/resume/Samir_Resume_2025.pdf"
+                  href="/resume/Samir_Elkassar_Resume_2027.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary text-base">

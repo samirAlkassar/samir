@@ -369,7 +369,7 @@ const ClickCombo = () => {
 
                                             <div className="mt-6 flex justify-center gap-3">
                                                 <a
-                                                    href="/resume/Samir_Resume_2025.pdf"
+                                                    href="/resume/Samir_Elkassar_Resume_2027.pdf"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="btn-primary text-sm">

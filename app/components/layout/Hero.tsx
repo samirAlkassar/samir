@@ -1,122 +1,135 @@
 "use client";
 
-import { FileDown, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Bike, Brush, Cake, FileDown, Gamepad2, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
-import samirImg from "../../../public/images/samir.png";
+import samirImg from "../../../public/images/samir-hero.webp";
 import { motion } from "framer-motion";
 import { Calistoga } from "next/font/google";
 import BlurText from "@/app/components/ui/BlurText";
-import LightRays from "../LightRays";
 import Magnetic from "@/app/components/ui/Magnetic";
-import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 const calistoga = Calistoga({
   subsets: ["latin"],
   weight: "400",
 });
 
+const links = [
+  { icon: Linkedin, label: "LinkedIn", link: "https://www.linkedin.com/in/samir-elkassar-17a3a523a/", external: true },
+  { icon: Github, label: "GitHub", link: "https://github.com/samirAlkassar", external: true },
+  { icon: Mail, label: "Email", link: "mailto:samir.alkcar@gmail.com", external: false },
+];
+
+const facts = [
+  { icon: Cake, label: "26 years old", spot: "-top-1 -left-8 -rotate-6" },
+  { icon: Brush, label: "Artist", spot: "top-1/3 -right-10 rotate-6" },
+  { icon: Gamepad2, label: "Video games", spot: "top-2 -right-4 rotate-3" },
+  { icon: Bike, label: "Cycling", spot: "-bottom-2 right-3 rotate-3" },
+];
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: "easeOut" as const },
+});
+
 const Hero = () => {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-  useEffect(() => {
-    setTheme(localStorage.getItem("theme") as "light" | "dark" | null);
-  }, [])
-  const links = [
-    { icon: Linkedin, link: "https://www.linkedin.com/in/samir-elkassar-17a3a523a/" },
-    { icon: Github, link: "https://github.com/samirAlkassar" },
-    { icon: Mail, link: "mailto:samir.alkcar@gmail.com" }
-  ]
-
   return (
-    <main id="home" className="relative overflow-hidden">
-      <div className="absolute opacity-20 inset-0 z-0 pointer-events-none">
-        {
-          theme === "dark" && (
-            <LightRays
-              raysOrigin="top-right"
-              raysColor="#ffffff"
-              raysSpeed={0.4}
-              lightSpread={1.4}
-              rayLength={0.3}
-              pulsating={true}
-              followMouse={true}
-            />
-          )
-        }
-      </div>
-
-      <div className="max-w-3xl mx-auto flex flex-col-reverse md:flex-row items-start justify-between py-10 mt-0 sm:mt-6 gap-10 px-6 sm:px-4 relative z-10">
-        <div className="flex-1">
+    <section id="home" className="relative">
+      <div className="max-w-3xl mx-auto md:min-h-[60vh] flex flex-col md:flex-row items-start md:items-center justify-between gap-10 py-8 md:py-10 px-6 sm:px-4 relative z-10">
+        <div className="flex-1 min-w-0">
           <BlurText
+            as="h1"
             text="Samir Elkasar"
             delay={80}
             animateBy="words"
             direction="top"
-            className={`text-4xl md:text-5xl font-extrabold text-foreground flex flex-wrap ${calistoga.className}`}
+            className={`text-5xl md:text-7xl leading-[1.05] text-foreground ${calistoga.className}`}
           />
 
-          <div className="flex items-center justify-start gap-2 mt-0.5 md:mt-2 opacity-90">
-            <p className="text-sm md:text-lg font-medium mt-1">24 years old</p>
-            <span className="text-sm md:text-lg font-medium mt-1 flex items-center justify-center gap-1">
-              <MapPin size={18} />
-              <p>Egypt</p>
-            </span>
-          </div>
+          <motion.h2 {...fadeUp(0.25)} className="text-xl md:text-2xl font-semibold mt-4">
+            Full Stack Engineer
+            <span className="font-medium text-foreground/60">, frontend focused</span>
+          </motion.h2>
 
-          <h2 className="text-1xl md:text-2xl font-medium mt-4">Frontend Software Engineer</h2>
+          <motion.p {...fadeUp(0.35)} className="text-base md:text-lg max-w-md mt-3 text-foreground/80 leading-relaxed">
+            I build polished React frontends and the Spring Boot services behind them.
+          </motion.p>
 
-          <p className="text-base md:text-[1.1rem] max-w-md font-medium mt-1 opacity-90">
-            Crafting thoughtful digital experiences with clean code and intentional design.
-          </p>
+          <motion.div {...fadeUp(0.45)} className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
+            <div className="flex items-center gap-4">
+              <Magnetic>
+                <a
+                  href="/resume/Samir_Resume_2025.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary text-base">
+                  <span>Resume</span>
+                  <FileDown size={18} />
+                </a>
+              </Magnetic>
 
-          <div className="flex gap-4 mt-6 md:mt-4">
-            <Magnetic>
-              <a
-                href="./resume/Samir_Resume_2025.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-base text-background bg-foreground hover:bg-foreground/90 transition-colors duration-75 ease-in rounded-md px-4 py-2 flex items-center justify-center gap-2 cursor-pointer">
-                <p>Resume</p>
-                <FileDown size={18} />
-              </a>
-            </Magnetic>
-
-
-            <div className="flex gap-1 sm:gap-2">
-              {links.map((Icon, idx) => (
-                <Magnetic key={idx}>
-                  <a
-                    href={Icon.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-10 w-10 bg-primary/80 flex items-center justify-center text-white rounded-full cursor-pointer hover:bg-primary/75 transition-colors duration-150 ease-in">
-                    <Icon.icon size={20} />
-                  </a>
-                </Magnetic>
-              ))}
+              <div className="flex gap-2">
+                {links.map(({ icon: Icon, label, link, external }) => (
+                  <Magnetic key={label}>
+                    <a
+                      href={link}
+                      aria-label={label}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="btn-secondary h-10 w-10 rounded-full p-0">
+                      <Icon size={18} />
+                    </a>
+                  </Magnetic>
+                ))}
+              </div>
             </div>
-          </div>
+
+            <span className="flex items-center gap-1.5 text-sm font-medium text-foreground/60">
+              <MapPin size={16} />
+              Egypt · Remote
+            </span>
+          </motion.div>
         </div>
 
         <motion.div
           initial={{ opacity: 0, filter: "blur(10px)" }}
           animate={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="relative group mx-auto sm:mx-0 shrink-0">
-          <div className="absolute inset-0 border-10 border-primary/80 rounded-2xl transform translate-x-2 translate-y-2 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
+          className="relative group shrink-0 self-center md:self-auto">
+          <div className="relative transition-transform duration-300 ease-out group-hover:scale-90 group-hover:-rotate-2 group-hover:translate-x-4">
+            <div className="absolute inset-0 rounded-2xl bg-(--btn-silhouette) translate-x-2.5 translate-y-2.5 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
 
-          <div className="relative w-50 h-60 overflow-hidden rounded-2xl border-2 border-primary/20 bg-linear-to-t from-foreground/20 via-foreground/5 to-transparent z-10">
-            <Image
-              src={samirImg}
-              alt="Samir"
-              placeholder="blur"
-              fill
-              priority
-              className="object-cover scale-180 pr-3 transition-all duration-700"
-            />
+            <div className="relative aspect-5/6 w-52 md:w-72 overflow-hidden rounded-2xl border-3 border-(--btn-silhouette) bg-(--btn-hover) dark:bg-[#7fb8a1]">
+              <Image
+                src={samirImg}
+                alt="Portrait of Samir Elkasar"
+                placeholder="blur"
+                fill
+                priority
+                sizes="(min-width: 768px) 288px, 208px"
+                className="object-cover"
+              />
+            </div>
           </div>
+
+          <ul className="hidden md:block pointer-events-none" aria-label="A bit about me">
+            {facts.map(({ icon: Icon, label, spot }, i) => (
+              <li
+                key={label}
+                style={{ transitionDelay: `${i * 80}ms` }}
+                className={twMerge(
+                  "absolute z-20 flex items-center translate-x-4 gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-md border-2 border-(--btn-silhouette) bg-(--btn-face) text-(--btn-text) text-sm font-bold shadow-[2px_2px_0_0_var(--btn-silhouette)]",
+                  "opacity-0 scale-50 translate-y-2 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 transition-all duration-300 ease-out",
+                  spot
+                )}>
+                <Icon size={14} />
+                {label}
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
-    </main>
+    </section>
   );
 };
 

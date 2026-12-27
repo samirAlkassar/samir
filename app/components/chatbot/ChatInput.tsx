@@ -2,34 +2,37 @@ import { SendHorizonal } from "lucide-react";
 
 type ChatInputProps = {
     inputValue: string;
-    setInputValue: (value:string)=> void;
-    handleSendMessage: ()=> void; 
+    setInputValue: (value: string) => void;
+    handleSendMessage: () => void;
     isTyping: boolean
 }
 
-const ChatInput = ({inputValue, setInputValue, handleSendMessage, isTyping}: ChatInputProps) => {
+const ChatInput = ({ inputValue, setInputValue, handleSendMessage, isTyping }: ChatInputProps) => {
+    const canSend = inputValue.trim().length > 0 && !isTyping;
+
     return (
-        <div className="p-4 bg-muted/90 border-t border-secondary/30">
-            <div className="relative">
-                <input 
-                type="text" 
+        <form
+            onSubmit={(e) => {
+                e.preventDefault();
+                handleSendMessage();
+            }}
+            className="flex items-center gap-3 p-3 border-t-3 border-(--btn-silhouette) bg-card">
+            <input
+                type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                 placeholder="Ask about Samir..."
-                className="w-full bg-background border border-foreground/20 rounded-lg pl-4 pr-12 py-3 text-sm text-foreground focus:outline-none focus:border-primary transition-colors"
-                />
-                <button 
-                onClick={handleSendMessage}
-                disabled={!inputValue.trim() || isTyping}
-                className={`absolute right-1.5 top-1.5 w-9 h-9 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
-                    inputValue.trim() && !isTyping ? 'bg-primary text-background hover:bg-accent' : 'bg-muted text-foreground/50'
-                }`}
-                >
-                <SendHorizonal />
-                </button>
-            </div>
-        </div>
+                aria-label="Message"
+                className="flex-1 min-w-0 rounded-md border-2 border-(--btn-silhouette) bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors duration-150 focus:border-(--btn-hover)"
+            />
+            <button
+                type="submit"
+                disabled={!canSend}
+                aria-label="Send message"
+                className="btn-primary h-10 w-10 shrink-0 p-0 disabled:opacity-50 disabled:cursor-not-allowed">
+                <SendHorizonal size={18} />
+            </button>
+        </form>
     )
 };
 

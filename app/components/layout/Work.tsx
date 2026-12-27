@@ -1,146 +1,108 @@
 "use client";
 
-import { useRef } from "react";
 import { Calistoga } from "next/font/google";
 import BlurText from "@/app/components/ui/BlurText";
-import { motion, Variants, useScroll, useSpring, useTransform, delay } from "framer-motion";
+import { motion } from "framer-motion";
+import { twMerge } from "tailwind-merge";
 
 const calistoga = Calistoga({
     subsets: ["latin"],
     weight: "400",
 });
 
-const experiences = [
+type Experience = {
+    company: string;
+    role: string;
+    period: string;
+    current?: boolean;
+    meta?: string;
+    description: string;
+    tags: string[];
+};
+
+const experiences: Experience[] = [
+    {
+        company: "Damashqi Digital Solutions",
+        role: "Full Stack Developer",
+        period: "Mar 2025 – Present",
+        current: true,
+        meta: "Full-time · Remote",
+        description: "Building full stack features end to end, from React interfaces powered by TanStack Query and i18n to Spring Boot services backed by SQL databases, with Liquibase-managed schemas, Jest-tested frontends, and Dockerized deployments.",
+        tags: ["React", "TanStack Query", "i18n", "Jest", "Java", "Spring Boot", "Maven", "Liquibase", "SQL", "Docker"]
+    },
     {
         company: "Zydx",
         role: "Frontend Developer",
         period: "Aug 2025",
         description: "Building modern web applications with a focus on performance and user experience. Collaborating with cross-functional teams to deliver scalable solutions.",
         tags: ["React", "Next.js", "TypeScript", "Tailwind"]
-    },
-    {
-        company: "Freelance",
-        role: "Fullstack Developer",
-        period: "2025 - 2026",
-        description: "Developed various client projects ranging from e-commerce platforms to real-time dashboards. Focused on delivering high-quality, performant code.",
-        tags: ["Node.js", "MongoDB", "React", "AWS"]
     }
 ];
 
-const itemVariants: Variants = {
-    hidden: { opacity: 0, x: -20, filter: "blur(10px)" },
-    visible: (i: number) => ({
-        opacity: 1,
-        x: 0,
-        filter: "blur(0px)",
-        transition: {
-            delay: i * 0.2 + 0.6,
-            duration: 0.8,
-            ease: [0.16, 1, 0.3, 1]
-        }
-    }),
-};
-
-
 const Work = () => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start 50%", "end 50%"]
-    });
-
-    const scaleY = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    });
-
     return (
         <section id="experience" className="relative">
-            <div className="max-w-3xl mx-auto py-12 px-6 sm:px-4 relative z-10">
-                <motion.div
-                    initial={{opacity: 0, filter: "blur(2px)"}}
-                    whileInView={{opacity: 1, filter: "blur(0px)"}}
-                    transition={{delay: 0.8, duration: 0.8}}
-                >
-                    <BlurText
-                        text="Experience"
-                        delay={100}
-                        animateBy="words"
-                        direction="top"
-                        className={`text-3xl font-semibold font-calistoga ${calistoga.className}`}/>
-                </motion.div>
+            <div className="max-w-3xl mx-auto py-8 px-6 sm:px-4">
+                <BlurText
+                    as="h2"
+                    text="Experience"
+                    delay={100}
+                    animateBy="words"
+                    direction="top"
+                    className={`text-3xl ${calistoga.className}`} />
 
+                <ol className="mt-8 flex flex-col gap-8">
+                    {experiences.map((exp, index) => (
+                        <motion.li
+                            key={exp.company}
+                            initial={{ opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+                            className="relative group">
+                            {/* Offset silhouette, same language as .btn-primary */}
+                            <div className="absolute inset-0 rounded-xl bg-(--btn-silhouette) translate-x-1.5 translate-y-1.5" />
 
-                <div ref={containerRef} className="relative mt-8 space-y-12">
-                    <div className="absolute left-1.75 md:left-1.75 top-2 -bottom-4 w-0.5">
-                        <motion.div
-                            style={{ scaleY, originY: 0 }}
-                            className="w-full h-full bg-primary shadow-[0_0_12px_var(--primary)]"/>
-                    </div>
-
-                    {experiences.map((exp, index) => {
-                        const threshold = index / (experiences.length > 1 ? experiences.length - 0.5 : 1);
-
-                        return (
-                            <motion.div
-                                key={index}
-                                custom={index}
-                                variants={itemVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.2 }}
-                                className="relative flex gap-6 md:gap-10 group">
-                                <div className="flex flex-col items-center">
-                                    <motion.div
-                                        style={{
-                                            backgroundColor: useTransform(
-                                                scrollYProgress,
-                                                [threshold - 0.05, threshold + 0.05],
-                                                ["var(--background)", "var(--primary)"]
-                                            ),
-                                            scale: useTransform(
-                                                scrollYProgress,
-                                                [threshold - 0.1, threshold],
-                                                [0.8, 1.1]
-                                            )
-                                        }}
-                                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                        className="relative w-4 h-4 rounded-full border-2 border-primary z-10 transition-colors duration-300">
-                                        <motion.div
-                                            style={{
-                                                opacity: useTransform(scrollYProgress, [threshold - 0.1, threshold], [1, 0])
-                                            }}
-                                            className="absolute inset-0 rounded-full bg-primary/20 animate-ping group-hover:hidden"/>
-                                    </motion.div>
-                                </div>
-
-                                <div className="flex-1 pb-2">
-                                    <div className="flex flex-row md:items-start justify-between gap-1 mb-1">
-                                        <h4 className={`text-2xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary`}>
+                            <article className="relative rounded-xl border-3 border-(--btn-silhouette) bg-card p-5 md:p-6 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5">
+                                <header className="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-3">
+                                    <div className="min-w-0">
+                                        <h3 className={`text-2xl leading-tight ${calistoga.className}`}>
                                             {exp.company}
-                                        </h4>
-                                        <span className="text-xs md:text-sm font-semibold px-2 md:px-3 py-0.5 md:py-1 rounded-full bg-muted border border-primary/10 text-foreground/80">
-                                            {exp.period}
-                                        </span>
+                                        </h3>
+                                        <p className="mt-1 font-semibold text-foreground">
+                                            {exp.role}
+                                            {exp.meta && (
+                                                <span className="font-medium text-foreground/60"> · {exp.meta}</span>
+                                            )}
+                                        </p>
                                     </div>
-                                    <p className="text-lg font-semibold text-primary mb-2">{exp.role}</p>
-                                    <p className="text-foreground/80 leading-relaxed max-w-2xl mb-4 font-medium italic">
-                                        {exp.description}
-                                    </p>
 
-                                    <div className="flex flex-wrap gap-2">
-                                        {exp.tags.map((tag, i) => (
-                                            <span key={i} className="text-[0.75rem] font-bold uppercase tracking-wider text-primary/80 bg-primary/5 px-2 py-1 rounded-sm border border-primary/10">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        );
-                    })}
-                </div>
+                                    <span
+                                        className={twMerge(
+                                            "self-start shrink-0 whitespace-nowrap rounded-full border-2 border-(--btn-silhouette) px-3 py-0.5 text-xs md:text-sm font-semibold text-(--btn-text)",
+                                            exp.current ? "bg-(--btn-hover)" : "bg-(--btn-face)"
+                                        )}>
+                                        {exp.period}
+                                    </span>
+                                </header>
+
+                                <p className="mt-4 text-foreground/80 leading-relaxed">
+                                    {exp.description}
+                                </p>
+
+                                <ul className="mt-5 flex flex-wrap gap-2">
+                                    {exp.tags.map((tag) => (
+                                        <li
+                                            key={tag}
+                                            className="text-[0.75rem] font-bold uppercase tracking-wider px-2 py-1 rounded-sm border-2 border-(--btn-silhouette) bg-(--btn-face) text-(--btn-text)">
+                                            {tag}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </article>
+                        </motion.li>
+                    ))}
+                </ol>
             </div>
         </section>
     )
